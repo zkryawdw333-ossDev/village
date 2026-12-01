@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci --prefix Repository_SMARTCITY-AI",
+  "buildCommand": "npm run build --prefix Repository_SMARTCITY-AI",
+  "outputDirectory": "Repository_SMARTCITY-AI/dist",
+  "rewrites": [
+    { "source": "/api/experiences", "destination": "/api/village?villageRoute=experiences" },
+    { "source": "/api/admin/experiences", "destination": "/api/village?villageRoute=admin/experiences" },
+    { "source": "/api/admin/experiences/:id", "destination": "/api/village?villageRoute=admin/experiences/:id" },
+    { "source": "/((?!api/|assets/|images/).*)", "destination": "/index.html" }
+  ]
+}

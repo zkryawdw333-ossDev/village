@@ -110,9 +110,9 @@ function submissionLimiter() {
   };
 }
 
-export function createApp({ supabase, frontendOrigin }) {
+export function createHandler({ supabase, frontendOrigin }) {
   const limitSubmission = submissionLimiter();
-  return createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, async (request, response) => {
+  return async (request, response) => {
     const path = request.url.split('?')[0];
     const { method } = request;
     const adminItem = path.match(/^\/api\/admin\/experiences\/([^/]+)$/);
@@ -175,5 +175,9 @@ export function createApp({ supabase, frontendOrigin }) {
       console.error('Échec du traitement API', error.name);
       return send(response, 500, { error: { code: 'INTERNAL_ERROR', message: 'Une erreur interne est survenue.' } });
     }
-  });
+  };
+}
+
+export function createApp(options) {
+  return createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, createHandler(options));
 }

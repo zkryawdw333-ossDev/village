@@ -3,7 +3,7 @@ import { validateExperienceInput } from '../utils/validation.js';
 const rawBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim() || '';
 const API_BASE_URL = rawBaseUrl.replace(/\/+$/, '');
 const USE_MOCKS =
-  import.meta.env.VITE_USE_MOCKS === 'true' || API_BASE_URL.length === 0;
+  import.meta.env.VITE_USE_MOCKS === 'true' || rawBaseUrl.length === 0;
 
 export const isMockApiMode = USE_MOCKS;
 
